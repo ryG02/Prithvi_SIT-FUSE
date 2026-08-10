@@ -1,0 +1,5 @@
+dbf_list:
+  -
+    - outputs/context_assign/ps48_k50_train_smoke/smoke_hist_dict.pkl
+dbf: true
+dbf_percentage_thresh: 0.9

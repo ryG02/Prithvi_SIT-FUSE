@@ -1,0 +1,72 @@
+encoder_type: prithvi_segf_iic
+
+data:
+  manifest: data/prithvi_patches_48_test/patch_manifest.csv
+  num_loader_workers: 4
+  datamodule_class: scripts.train_prisegf_iic_ps48.TempoDataModule
+
+model:
+  encoder_checkpoint: weights/prithvi_300m_tl_T1_ps48.pt
+  embed_dim: 256
+  dense_channels: 64
+
+cluster:
+  # Level-1 parent cluster number
+  num_classes: 800
+
+  feature_maps: [5, 11, 17, 23]
+  gauss_noise_stdev: 0.01
+  lambda: 1.0
+
+  training:
+    accelerator: gpu
+    devices: 1
+    precision: bf16-mixed
+    epochs: 30
+    batch_size: 16
+    learning_rate: 0.0001
+    weight_decay: 0.0001
+    gradient_clip_val: 1.0
+    checkpoint_steps: 100
+    finetune_encoder: false
+
+  heir:
+    tiers: 2
+
+    # Level-2 child cluster number
+    num_classes: 100
+
+    dense_channels: 64
+
+    gauss_noise_stdev: 0.01
+    lambda: 2.0
+
+    parent:
+      class_path: models.deep_cluster.pri_segf_iic_ps48.PrithviSegfIIC
+      checkpoint: outputs/pri_segf_iic_ps48_k800/full_model/last.ckpt
+
+    training:
+      accelerator: gpu
+      devices: 1
+      precision: bf16-mixed
+
+      epochs: 10
+      batch_size: 1
+      learning_rate: 0.0001
+      weight_decay: 0.0001
+      gradient_clip_val: 1.0
+
+      limit_train_batches: 100
+
+      min_samples: 1000
+
+      label_count_max_batches:
+
+output:
+  out_dir: outputs/pri_segf_iic_ps48_k800
+
+logger:
+  use_wandb: false
+  log_model: false
+  log_out_dir: logs
+  project: pri-segf-heir-iic-ps48-k800
