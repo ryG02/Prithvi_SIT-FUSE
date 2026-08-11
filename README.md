@@ -22,7 +22,9 @@ scripts
 
 This folder contains the main processing and experiment scripts. These scripts are used for TEMPO spectral quality control, TEMPO 6-band feature generation, patch creation, model training, cluster map generation, hierarchical output generation, GeoTIFF conversion, HMS smoke/fire data processing, context assignment, matchup creation, and evaluation.
 
-## Main Workflow
+## Main pipeline
+
+<img width="1505" height="1029" alt="Pri_SF pipeline" src="https://github.com/user-attachments/assets/1979bb8b-207b-4d83-ad7e-13bb8bb762d9" />
 
 The experiment workflow starts with TEMPO L1B spectral data. Spectral quality control is first applied to remove invalid or low-quality bands. Six target TEMPO bands are then selected and converted into feature maps for model input.
 
