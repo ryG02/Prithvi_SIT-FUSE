@@ -1,0 +1,37 @@
+encoder_type: prithvi_segf_iic
+
+data:
+  manifest: data/v04/patches_ps48_dbnsplit/patch_manifest.csv
+  num_loader_workers: 4
+
+model:
+  encoder_checkpoint: weights/prithvi_300m_tl_T1_ps48.pt
+  embed_dim: 256
+  dense_channels: 64
+
+cluster:
+  num_classes: 800
+  feature_maps: [5, 11, 17, 23]
+  gauss_noise_stdev: 0.01
+  lambda: 1.0
+
+  training:
+    accelerator: gpu
+    devices: 1
+    precision: bf16-mixed
+    epochs: 30
+    batch_size: 1
+    learning_rate: 0.0001
+    weight_decay: 0.0001
+    gradient_clip_val: 1.0
+    checkpoint_steps: 100
+    finetune_encoder: false
+
+output:
+  out_dir: outputs/pri_segf_iic_lora_ps48_k800
+
+logger:
+  use_wandb: false
+  log_model: false
+  log_out_dir: logs
+  project: pri-segf-iic-lora-ps48-k800

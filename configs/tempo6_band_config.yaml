@@ -1,0 +1,43 @@
+project:
+  name: "TEMPO_Prithvi_SITFUSE_minimal_test"
+  root: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF"
+
+paths:
+  raw_tempo_l1b: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/data/raw_tempo_l1b"
+  tempo6_bands: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/data/tempo6_bands"
+  patches: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/data/patches"
+  band_matching_record: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/outputs/band_matching_record/tempo6_band_matching.csv"
+  logs: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/outputs/logs"
+
+target_bands:
+  - wavelength: 360
+    meaning: "UV aerosol-sensitive"
+  - wavelength: 410
+    meaning: "violet / blue, smoke scattering"
+  - wavelength: 470
+    meaning: "blue-like"
+  - wavelength: 560
+    meaning: "green-like"
+  - wavelength: 660
+    meaning: "red-like"
+  - wavelength: 720
+    meaning: "upper VIS / red-edge-like"
+
+input_channels: 6
+
+normalization:
+  method: "per_channel_mean_std"
+
+patch:
+  size: 224
+  stride: 224
+
+model:
+  encoder: "Prithvi EO 2.0"
+  repo: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/repos/Prithvi-EO-2.0"
+  weights: "/umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/weights/prithvi_300m_tl.pt"
+  freeze_encoder_initially: true
+
+clustering:
+  head: "IIC"
+  output: "one cluster label per token"

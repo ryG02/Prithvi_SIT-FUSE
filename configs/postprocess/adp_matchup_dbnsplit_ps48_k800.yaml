@@ -1,0 +1,38 @@
+
+time_range:
+- start: '2024-07-23T00:00:00Z'
+  end: '2024-07-31T23:59:59Z'
+- start: '2025-01-06T00:00:00Z'
+  end: '2025-01-17T23:59:59Z'
+sit_fuse:
+  directory: /umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/outputs/dbnsplit_pri_ps48_k800/train_heir_full_scenes
+  patterns:
+    timestamp_patterns:
+    - (?i)(\d{8}T\d{6}Z)
+  context_free_filters:
+    include_patterns:
+    - (?i)hierarchical_clusters\.tif\.full_geo\.tif$
+    exclude_patterns:
+    - (?i)Contour
+    - (?i)smoke
+    - (?i)ImFill
+    - (?i)Edged
+    - (?i)merged
+    - (?i)fire
+adp_smoke:
+  directory: /umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/data/tempo_adp/rasters
+  patterns:
+    include_patterns:
+    - (?i)^smoke_
+    timestamp_patterns:
+    - (?i)^smoke_(\d{8}T\d{6}Z)\.tiff?$
+matching:
+  max_time_difference_seconds: 900
+  allow_adp_reuse: true
+  group_by: adp_timestamp
+classifier_config:
+  base_yaml: /umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/configs/postprocess/adp_matchup_base.yaml
+output:
+  classifier_yaml: /umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/outputs/postprocess/adp_matchups/dbnsplit_ps48_k800/adp_smoke_matchups_ps48_k800.yaml
+  audit_csv: /umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/outputs/postprocess/adp_matchups/dbnsplit_ps48_k800/adp_smoke_matchups_audit_ps48_k800.csv
+  matchup_key: matchups

@@ -1,0 +1,4 @@
+dbf: true
+dbf_list:
+- - /umbc/rs/cybertrn/reu2026/team1/research/Pri_SF/outputs/postprocess/zonal_histogram/v04_ps48_k800/SMOKE_hist_dict.pkl
+dbf_percentage_thresh: 0.65
