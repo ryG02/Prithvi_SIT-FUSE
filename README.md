@@ -4,24 +4,6 @@ This repository contains code for integrating Prithvi EO foundation model featur
 
 The main goal of this project is to use TEMPO spectral observations, Prithvi encoder representations, a lightweight SegFormer-style decoder, and IIC clustering heads to generate context-free and hierarchical cluster maps. These cluster maps are then assigned to smoke or fire contexts using HMS reference masks and evaluated with the original SIT-FUSE regrid-and-compare workflow.
 
-## Repository Structure
-
-configs
-
-This folder contains YAML configuration files used for training, GeoTIFF generation, context assignment, HMS matchup creation, and evaluation. The context assignment configs define how cluster IDs are compared with HMS smoke or fire masks and how selected clusters are converted into binary prediction maps.
-
-decoder
-
-This folder contains the SegFormer-like decoder module. The decoder is used to convert Prithvi encoder outputs back into spatial feature maps before applying the IIC clustering head.
-
-models
-
-This folder contains the model definitions used in the project. The deep_cluster folder includes the Prithvi + SegFormer + IIC model structures for patch size 48, patch size 96, and hierarchical IIC clustering.
-
-scripts
-
-This folder contains the main processing and experiment scripts. These scripts are used for TEMPO spectral quality control, TEMPO 6-band feature generation, patch creation, model training, cluster map generation, hierarchical output generation, GeoTIFF conversion, HMS smoke/fire data processing, context assignment, matchup creation, and evaluation.
-
 ## Overall workflow
 
 <img width="1505" height="1029" alt="overall workflow" src="https://github.com/user-attachments/assets/1979bb8b-207b-4d83-ad7e-13bb8bb762d9" />
