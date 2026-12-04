@@ -22,19 +22,22 @@ scripts
 
 This folder contains the main processing and experiment scripts. These scripts are used for TEMPO spectral quality control, TEMPO 6-band feature generation, patch creation, model training, cluster map generation, hierarchical output generation, GeoTIFF conversion, HMS smoke/fire data processing, context assignment, matchup creation, and evaluation.
 
-## Main pipeline
+## Overall workflow
 
 <img width="1505" height="1029" alt="overall workflow" src="https://github.com/user-attachments/assets/1979bb8b-207b-4d83-ad7e-13bb8bb762d9" />
 
-The experiment workflow starts with TEMPO L1B spectral data. Spectral quality control is first applied to remove invalid or low-quality bands. Six target TEMPO bands are then selected and converted into feature maps for model input.
+Consisting of three stages: data preprocessing, fine-tuning, and evaluation.
 
-The feature maps are divided into patches with different patch sizes, mainly patch size 48 and patch size 96. These patches are passed into the Prithvi encoder to extract spectral-spatial representations. A lightweight SegFormer-style decoder is used to reconstruct spatial feature maps from the encoder output.
+The first challenge is the mismatch between TEMPO data and Prithvi's input requirements. To address this, we select six target wavelengths covering the ultraviolet and visible regions to capture smoke-related scattering sensitivity while maintaining broad spectral coverage.
 
-The IIC clustering head is trained in an unsupervised way to produce cluster assignments. The model outputs context-free cluster maps first, and then hierarchical clustering is applied to further divide coarse parent clusters into more detailed sub-clusters.
+After spectral quality control, we match each target wavelength to the nearest valid TEMPO band. These bands are stacked into a six-channel feature map, followed by valid-pixel masking and channel-wise normalization.
 
-After cluster maps are generated, GeoTIFF files are created so that the clustering results can be compared with geospatial reference data. HMS smoke and fire masks are used as external reference labels for context assignment. Selected cluster IDs are converted into binary smoke or fire prediction maps.
+The two images show the original and processed feature maps. In the processed image on the right, bright regions indicate high radiance or strong scattering, likely associated with clouds or highly reflective atmospheric features, while bluish-gray regions may represent smoke, haze, or other scattering patterns.
 
-Finally, the prediction maps are matched with HMS truth masks and evaluated using the SIT-FUSE regrid-and-compare workflow. The evaluation reports metrics such as Precision, Recall, F1 score, SSIM, Dice, and baseline comparisons.
+Next, we divide the feature map into patches of 48 by 48 and 96 by 96. Smaller patches reduce padding, provide more training samples, and help maintain valid-pixel coverage, while larger patches offer a larger token grid and broader spatial context.
+
+These patches pass through the frozen Prithvi encoder and decoder to generate dense spatial features, followed by clustering to produce context-free cluster maps.
+Finally, context assignment and postprocessing generate binary smoke predictions for evaluation against the reference product.
 
 ## Data
 
