@@ -20,7 +20,7 @@ Selected intermediate and final Prithvi encoder outputs are projected and fused 
 
 ## Data
 
-The data used in this project TEMPO/RAD_L1_V03/ are not included in the repository.
+The data used in this project TEMPO/RAD_L1_V03/ and TEMPO/RAD_L1_V04/ are not included in the repository.
 
 ## Experiments settings
 
