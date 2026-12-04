@@ -10,20 +10,31 @@ The main goal of this project is to use TEMPO spectral observations, Prithvi enc
 
 Consisting of three stages: data preprocessing, fine-tuning, and evaluation.
 
-The first challenge is the mismatch between TEMPO data and Prithvi's input requirements. To address this, we select six target wavelengths covering the ultraviolet and visible regions to capture smoke-related scattering sensitivity while maintaining broad spectral coverage.
+TEMPO L1B radiances are reduced to six bands, processed through the frozen Prithvi encoder, All-MLP decoder, and IIC clustering head, and then context-assigned and evaluated against the ADP smoke reference.
 
-After spectral quality control, we match each target wavelength to the nearest valid TEMPO band. These bands are stacked into a six-channel feature map, followed by valid-pixel masking and channel-wise normalization.
+## Fixed fine-tuning framework for Prithvi integration
 
-The two images show the original and processed feature maps. In the processed image on the right, bright regions indicate high radiance or strong scattering, likely associated with clouds or highly reflective atmospheric features, while bluish-gray regions may represent smoke, haze, or other scattering patterns.
+<img width="1504" height="974" alt="Architecture" src="https://github.com/user-attachments/assets/ef9ca5d2-eb22-4a06-b12d-918fbfb91d1f" />
 
-Next, we divide the feature map into patches of 48 by 48 and 96 by 96. Smaller patches reduce padding, provide more training samples, and help maintain valid-pixel coverage, while larger patches offer a larger token grid and broader spatial context.
-
-These patches pass through the frozen Prithvi encoder and decoder to generate dense spatial features, followed by clustering to produce context-free cluster maps.
-Finally, context assignment and postprocessing generate binary smoke predictions for evaluation against the reference product.
+Selected intermediate and final Prithvi encoder outputs are projected and fused by the lightweight All-MLP decoder to generate dense patch-level features for IIC clustering and full-scene context-free cluster reconstruction.
 
 ## Data
 
 The data used in this project TEMPO/RAD_L1_V03/ are not included in the repository.
+
+## Experiments settings
+
+| Hyperparameter | Value |
+|---|---|
+| Scene | 317 |
+| Train/Test Split | 97/220 |
+| Patch size | 48 × 48, 96 × 96 |
+| Learning rate | 0.0001 |
+| Parent cluster numbers | k = 50, k = 800 |
+| First layer Epochs | 30 |
+| Child cluster numbers | k = 20, k = 100 |
+| Second layer Epochs | 10 |
+| Finetune encoder | false |
 
 ## Output
 
