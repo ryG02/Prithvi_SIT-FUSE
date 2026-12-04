@@ -1,8 +1,8 @@
 # Prithvi SIT-FUSE
 
-This repository contains code for integrating Prithvi EO foundation model features into a SIT-FUSE-style unsupervised clustering workflow for TEMPO smoke and fire analysis.
+This repository contains code for integrating Prithvi EO foundation model features into a Segmentation, Instance Tracking, and data Fusion Using multi-SEnsor imagery (SIT-FUSE) framework for Segmentation, Instance Tracking, and data Fusion Using multi-SEnsor imagery (TEMPO) smoke analysis.
 
-The main goal of this project is to use TEMPO spectral observations, Prithvi encoder representations, a lightweight SegFormer-style decoder, and IIC clustering heads to generate context-free and hierarchical cluster maps. These cluster maps are then assigned to smoke contexts using TEMPO ABI-ADP product reference masks and evaluated with the original SIT-FUSE regrid-and-compare workflow.
+The main goal of this project is to use TEMPO spectral observations, Prithvi encoder representations, a lightweight SegFormer-style decoder, and IIC clustering heads to generate context-free and hierarchical cluster maps. These cluster maps are then assigned to smoke contexts using TEMPO-Advanced Baseline Imager Aerosol (TEMPO-ABI) Hybrid Aerosol Detection Product (ADP) reference masks and evaluated with the original SIT-FUSE regrid-and-compare workflow.
 
 ## Overall workflow
 
