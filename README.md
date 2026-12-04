@@ -2,7 +2,7 @@
 
 This repository contains code for integrating Prithvi EO foundation model features into a SIT-FUSE-style unsupervised clustering workflow for TEMPO smoke and fire analysis.
 
-The main goal of this project is to use TEMPO spectral observations, Prithvi encoder representations, a lightweight SegFormer-style decoder, and IIC clustering heads to generate context-free and hierarchical cluster maps. These cluster maps are then assigned to smoke or fire contexts using HMS reference masks and evaluated with the original SIT-FUSE regrid-and-compare workflow.
+The main goal of this project is to use TEMPO spectral observations, Prithvi encoder representations, a lightweight SegFormer-style decoder, and IIC clustering heads to generate context-free and hierarchical cluster maps. These cluster maps are then assigned to smoke contexts using TEMPO ABI-ADP product reference masks and evaluated with the original SIT-FUSE regrid-and-compare workflow.
 
 ## Overall workflow
 
